@@ -1,0 +1,12 @@
+# Ignore a specific file
+.env
+secrets.json
+
+# Ignore an entire folder (add a trailing slash)
+node_modules/
+build/
+
+# Ignore all files with a specific extension
+*.log
+
+
