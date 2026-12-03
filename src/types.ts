@@ -32,3 +32,17 @@ export interface Cell{
 }
 
 export type BackGroundcolorType =  typeof Colors.background[keyof typeof Colors.background ] |  typeof Colors.foreground[keyof typeof Colors.foreground ]
+
+
+export enum MainAlignment  {
+    Start,
+    Center,
+    End
+}
+
+
+export enum CrossAlognment{
+    Start=0,
+    Center,
+    End
+}

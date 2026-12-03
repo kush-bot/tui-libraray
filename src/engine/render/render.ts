@@ -1,17 +1,17 @@
 import ScreenBuffer from "../../screen/screenBuffer.js";
 import Terminal from "../../terminal/terminal.js";
-import type { LayoutResult } from "../layout/layout-result.js"; 
+import type { LayoutResult } from "../layout/layout-result.js";
 import type { Cell } from "../../types.js";
 
 
-export default class Render{
-    private terminal?:Terminal;
-    private screen?:ScreenBuffer;
+export default class Render {
+    private terminal?: Terminal;
+    private screen?: ScreenBuffer;
 
 
-    constructor(){
-        let tryterminal  = Terminal.Instance();
-        if(!tryterminal.ok){
+    constructor() {
+        let tryterminal = Terminal.Instance();
+        if (!tryterminal.ok) {
             return;
         }
 
@@ -19,32 +19,32 @@ export default class Render{
         this.screen = ScreenBuffer.getInstance();
     }
 
+    render(root: LayoutResult) {
+        if (!root || !this.screen) return;
+        this.paintTree(root);
+        this.terminal?.clearScreen();
+        this.terminal?.printScreen();
+    }
 
-    render(root:LayoutResult | void){
-        if(root === undefined || root === null){
-            return;
+    private paintTree(node: LayoutResult) {
+        node.widget.paint(this.screen!, node.x, node.y, node.parentLayoutInfo);
+        for (const child of node.children) {
+            this.paintTree(child);
         }
-        root.widget.paint(this.screen!,root.x,root.y);
-        this.terminal?.printScreen()
-
-        for(let child of root.children){
-            this.render(child.widget.paint(this.screen!,root.x,root.y));
-        }
-        
     }
 
 
-    traverse(widget:LayoutResult){
+    traverse(widget: LayoutResult) {
 
-        if(widget === undefined ||  widget.children === undefined){
+        if (widget === undefined || widget.children === undefined) {
             return
         }
-        console.log("widget : ",widget.widget, " x: ",widget.x," y ",widget.y);
+        console.log("widget : ", widget.widget, " x: ", widget.x, " y ", widget.y);
 
-        for(const child of widget.children){
+        for (const child of widget.children) {
             this.traverse(child);
         }
-        
+
     }
 
 }

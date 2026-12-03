@@ -17,7 +17,13 @@ export class LayoutEngine{
             minWidth:0,
             maxWidth:totalWidth,
             minHeight:0,
-            maxHeight:totalHeight
+            maxHeight:totalHeight,
+            parentLayoutInfo:{
+                size:{
+                    width:0,
+                    height:0
+                }
+            }
         }
 
 
